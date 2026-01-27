@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="header">
+    <h1>🎬 Mis Películas</h1>
+    <button class="btn-create" (click)="onCreateNew()">+ Nueva Película</button>
+  </div>
+  @if (loading) {
+    <p>Cargando películas...</p>
+  } @else if (movies.length === 0) {
+    <div class="empty-state">
+      <p>No hay películas aún. ¡Crea tu primera película!</p>
+    </div>
+  } @else {
+    <div class="movies-grid">
+      @for (movie of movies; track movie.id) {
+        <div class="movie-card">
+          <img [src]="movie.image" [alt]="movie.title" />
+          <div class="movie-info">
+            <h2>{{ movie.title }}</h2>
+            @if (movie.category) {
+              <span class="category">{{ movie.category.name }}</span>
+            }
+            <p class="description">{{ movie.description }}</p>
+            @if (movie.actors && movie.actors.length > 0) {
+              <div class="actors">
+                <strong>Actores:</strong>
+                <span>{{ getActorsNames(movie.actors) }}</span>
+              </div>
+            }
+            <div class="actions">
+              <button class="btn-edit" (click)="onEdit(movie.id)">✏ Editar</button>
+              <button class="btn-delete" (click)="onDelete(movie.id, movie.title)">🗑 Eliminar</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,41 @@
+<div class="container">
+  <h1>Gestionar Actores</h1>
+  
+  <div class="section">
+    <h2>Crear Nuevo Actor</h2>
+    <form [formGroup]="actorForm" (ngSubmit)="onCreateActor()">
+      <div class="form-group">
+        <label>Nombre *</label>
+        <input type="text" formControlName="name" placeholder="Ej: Tom Hanks" />
+        @if (isFieldInvalid('name')) {
+          <span class="error">{{ getErrorMessage('name') }}</span>
+        }
+      </div>
+      <button type="submit" class="btn-submit" [disabled]="submitting">
+        {{ submitting ? 'Guardando...' : 'Crear Actor' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="section">
+    <h2>Seleccionar Actor Existente</h2>
+    @if (actors.length === 0) {
+      <p>No hay actores disponibles. Crea uno nuevo arriba.</p>
+    } @else {
+      <div class="actors-list">
+        @for (actor of actors; track actor.id) {
+          <div class="actor-item">
+            <span>{{ actor.name }}</span>
+            <button type="button" class="btn-select" (click)="onSelectActor(actor.id)">
+              Seleccionar
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn-cancel" (click)="onCancel()">Cancelar</button>
+  </div>
+</div>
